@@ -1,0 +1,32 @@
+<% content_for :page_title, 'Excluir Livro' %>
+
+<div class="max-w-2xl mx-auto">
+  <div class="bg-white rounded-xl shadow-lg p-8 border-2 border-red-200">
+    <div class="text-center">
+      <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <span class="text-5xl">⚠️</span>
+      </div>
+      
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">Confirmar Exclusão</h2>
+      
+      <p class="text-gray-600 mb-2 text-lg">Tem certeza que deseja excluir o livro</p>
+      <p class="text-2xl font-bold text-[#023E84] mb-8">"<%= @book.title %>"?</p>
+      
+      <div class="bg-yellow-50 border-l-4 border-[#E1E05B] p-5 mb-8 text-left rounded-r-lg">
+        <p class="text-base text-gray-700">
+          <strong>Atenção:</strong> Esta ação não pode ser desfeita. Todos os dados do livro serão permanentemente removidos.
+        </p>
+      </div>
+
+      <div class="flex gap-4 justify-center">
+        <%= link_to books_path, class: "inline-flex items-center px-8 py-4 border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-700 font-bold rounded-lg transition-all duration-200 text-lg" do %>
+          Cancelar
+        <% end %>
+        
+        <%= button_to book_path(@book), method: :delete, class: "inline-flex items-center px-8 py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-lg" do %>
+          🗑️ Sim, excluir livro
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

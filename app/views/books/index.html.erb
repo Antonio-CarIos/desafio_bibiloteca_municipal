@@ -1,0 +1,89 @@
+<% content_for :page_title, 'Livros' %>
+
+<div class="max-w-7xl">
+  <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <p class="text-gray-600 text-lg">Gerencie o acervo de livros da biblioteca</p>
+    <%= link_to new_book_path, class: "inline-flex items-center px-8 py-4 bg-[#009640] hover:bg-green-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-lg" do %>
+      <span class="mr-2 text-2xl">➕</span>
+      Novo Livro
+    <% end %>
+  </div>
+
+  <%= form_with url: books_path, method: :get, local: true, class: "mb-8" do %>
+    <div class="flex gap-3">
+      <%= text_field_tag :q, params[:q], placeholder: "Buscar por título, autor ou categoria...", class: "flex-1 px-6 py-4 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#023E84] focus:border-transparent text-lg" %>
+      <%= submit_tag "Buscar", class: "px-8 py-4 bg-[#023E84] hover:bg-blue-800 text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-lg cursor-pointer" %>
+    </div>
+  <% end %>
+
+  <% if @books.any? %>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead class="bg-[#023E84] text-white">
+            <tr>
+              <th class="px-6 py-4 text-left font-bold text-lg">Autor</th>
+              <th class="px-6 py-4 text-left font-bold text-lg">Título</th>
+              <th class="px-6 py-4 text-left font-bold text-lg">Categoria</th>
+              <th class="px-6 py-4 text-left font-bold text-lg">Status</th>
+              <th class="px-6 py-4 text-center font-bold text-lg">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <% @books.each do |book| %>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="px-6 py-4 text-gray-800 font-medium"><%= book.author %></td>
+                <td class="px-6 py-4 text-gray-800 font-medium"><%= book.title %></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-[#E1E05B] text-gray-800">
+                    <%= book.category.name %>
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <% if book.status == "disponível" %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-[#009640]">
+                      ✓ <%= book.status %>
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-700">
+                      ✗ <%= book.status %>
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex justify-center gap-2">
+                    <%= link_to book_path(book), class: "px-4 py-2 bg-[#023E84] hover:bg-blue-800 text-white rounded-lg transition-colors font-semibold text-sm" do %>
+                      👁️ Ver
+                    <% end %>
+                    <%= link_to edit_book_path(book), class: "px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors font-semibold text-sm" do %>
+                      ✏️ Editar
+                    <% end %>
+                    <%= link_to confirm_destroy_book_path(book), class: "px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors font-semibold text-sm" do %>
+                      🗑️ Excluir
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-xl shadow-md p-8 text-center py-16">
+      <div class="text-7xl mb-6">📚</div>
+      <h3 class="text-2xl font-bold text-gray-700 mb-3">Nenhum livro encontrado</h3>
+      <p class="text-gray-500 mb-8 text-lg">
+        <% if params[:q].present? %>
+          Nenhum resultado para "<%= params[:q] %>"
+        <% else %>
+          Comece adicionando livros ao acervo
+        <% end %>
+      </p>
+      <%= link_to new_book_path, class: "inline-flex items-center px-8 py-4 bg-[#009640] hover:bg-green-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-lg" do %>
+        <span class="mr-2 text-2xl">➕</span>
+        Adicionar Primeiro Livro
+      <% end %>
+    </div>
+  <% end %>
+</div>

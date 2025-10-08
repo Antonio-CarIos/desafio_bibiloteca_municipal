@@ -1,0 +1,120 @@
+<% content_for :page_title, 'Painel Administrativo' %>
+
+<div class="max-w-7xl">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#023E84] hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Total de livros</p>
+          <p class="text-4xl font-bold text-[#023E84]"><%= @total_books %></p>
+        </div>
+        <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">📚</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#009640] hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Livros disponíveis</p>
+          <p class="text-4xl font-bold text-[#009640]"><%= @available_books %></p>
+        </div>
+        <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">✅</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#E1E05B] hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Livros emprestados</p>
+          <p class="text-4xl font-bold text-yellow-700"><%= @borrowed_books %></p>
+        </div>
+        <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">📖</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500 hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Total de usuários</p>
+          <p class="text-4xl font-bold text-purple-600"><%= @total_users %></p>
+        </div>
+        <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">👥</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-indigo-500 hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Total de empréstimos</p>
+          <p class="text-4xl font-bold text-indigo-600"><%= @total_loans %></p>
+        </div>
+        <div class="w-16 h-16 bg-indigo-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">📄</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[#009640] hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Empréstimos ativos</p>
+          <p class="text-4xl font-bold text-[#009640]"><%= @active_loans %></p>
+        </div>
+        <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">🔄</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-red-500 hover:shadow-lg transition-shadow">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-1">Empréstimos atrasados</p>
+          <p class="text-4xl font-bold text-red-600"><%= @overdue_loans %></p>
+        </div>
+        <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center">
+          <span class="text-3xl">⏰</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-md p-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Acesso Rápido</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%= link_to books_path, class: "flex items-center p-6 bg-gradient-to-r from-[#023E84] to-blue-700 hover:from-blue-700 hover:to-[#023E84] text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-200" do %>
+        <span class="text-4xl mr-4">📚</span>
+        <div>
+          <p class="font-bold text-xl">Ver Livros</p>
+          <p class="text-blue-100 text-sm">Gerenciar acervo</p>
+        </div>
+      <% end %>
+
+      <%= link_to library_users_path, class: "flex items-center p-6 bg-gradient-to-r from-[#009640] to-green-700 hover:from-green-700 hover:to-[#009640] text-white rounded-lg shadow-md hover:shadow-lg transition-all duration-200" do %>
+        <span class="text-4xl mr-4">👥</span>
+        <div>
+          <p class="font-bold text-xl">Ver Usuários</p>
+          <p class="text-green-100 text-sm">Gerenciar cadastros</p>
+        </div>
+      <% end %>
+
+      <%= link_to loans_path, class: "flex items-center p-6 bg-gradient-to-r from-[#E1E05B] to-yellow-500 hover:from-yellow-500 hover:to-[#E1E05B] text-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-200" do %>
+        <span class="text-4xl mr-4">📄</span>
+        <div>
+          <p class="font-bold text-xl">Ver Empréstimos</p>
+          <p class="text-gray-700 text-sm">Gerenciar empréstimos</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

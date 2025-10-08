@@ -1,0 +1,70 @@
+<% content_for :page_title, 'Detalhes do Empréstimo' %>
+
+<div class="max-w-4xl mx-auto">
+  <div class="mb-6">
+    <%= link_to loans_path, class: "inline-flex items-center text-[#023E84] hover:text-blue-800 font-semibold text-lg" do %>
+      <span class="mr-2">←</span>
+      Voltar para Empréstimos
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-lg p-8">
+    <div class="flex items-start justify-between mb-8">
+      <div class="flex items-center">
+        <div class="w-20 h-20 bg-[#023E84] rounded-lg flex items-center justify-center mr-6">
+          <span class="text-5xl">📄</span>
+        </div>
+        <div>
+          <h1 class="text-3xl font-bold text-gray-800 mb-2">Detalhes do Empréstimo</h1>
+          <p class="text-lg text-gray-600">Informações completas do empréstimo</p>
+        </div>
+      </div>
+      
+      <% if @loan.returned_at %>
+        <span class="inline-flex items-center px-4 py-2 rounded-full text-base font-bold bg-green-100 text-[#009640]">
+          ✓ Devolvido
+        </span>
+      <% else %>
+        <span class="inline-flex items-center px-4 py-2 rounded-full text-base font-bold bg-yellow-100 text-yellow-700">
+          ⏳ Ativo
+        </span>
+      <% end %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+      <div class="bg-gray-50 rounded-lg p-6">
+        <p class="text-sm font-semibold text-gray-600 mb-2">Livro</p>
+        <p class="text-xl font-bold text-gray-800"><%= @loan.book.title %></p>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6">
+        <p class="text-sm font-semibold text-gray-600 mb-2">Usuário</p>
+        <p class="text-xl font-bold text-gray-800"><%= @loan.library_user.full_name %></p>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6">
+        <p class="text-sm font-semibold text-gray-600 mb-2">Data do Empréstimo</p>
+        <p class="text-xl font-bold text-gray-800"><%= @loan.loan_date.strftime("%d/%m/%Y") %></p>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6">
+        <p class="text-sm font-semibold text-gray-600 mb-2">Devolver até</p>
+        <p class="text-xl font-bold text-gray-800"><%= @loan.return_date.strftime("%d/%m/%Y") %></p>
+      </div>
+
+      <div class="bg-gray-50 rounded-lg p-6 md:col-span-2">
+        <p class="text-sm font-semibold text-gray-600 mb-2">Devolvido em</p>
+        <p class="text-xl font-bold text-gray-800">
+          <%= @loan.returned_at ? @loan.returned_at.strftime("%d/%m/%Y às %H:%M") : "Ainda não devolvido" %>
+        </p>
+      </div>
+    </div>
+
+    <% unless @loan.returned_at %>
+      <div class="bg-yellow-50 border-l-4 border-[#E1E05B] rounded-r-lg p-6">
+        <p class="text-sm font-semibold text-gray-700 mb-2">Atenção</p>
+        <p class="text-gray-800">Este empréstimo ainda está ativo. O livro deve ser devolvido até <%= @loan.return_date.strftime("%d/%m/%Y") %>.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

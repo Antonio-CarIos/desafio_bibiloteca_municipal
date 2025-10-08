@@ -1,0 +1,46 @@
+<% content_for :page_title, 'Categorias' %>
+
+<div class="max-w-7xl">
+  <div class="mb-8 flex justify-between items-center">
+    <p class="text-gray-600 text-lg">Gerencie as categorias de livros da biblioteca</p>
+    <%= link_to new_category_path, class: "inline-flex items-center px-8 py-4 bg-[#009640] hover:bg-green-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-lg" do %>
+      <span class="mr-2 text-2xl">➕</span>
+      Nova Categoria
+    <% end %>
+  </div>
+
+  <% if @categories.any? %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @categories.each do |category| %>
+        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-200 p-8 border-2 border-gray-100 hover:border-[#009640]">
+          <div class="flex items-center mb-6">
+            <div class="w-14 h-14 bg-[#E1E05B] rounded-lg flex items-center justify-center mr-4 shadow-md">
+              <span class="text-3xl">📂</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800"><%= category.name %></h3>
+          </div>
+          
+          <div class="flex gap-3 mt-6">
+            <%= link_to edit_category_path(category), class: "flex-1 text-center py-3 px-4 bg-[#023E84] hover:bg-blue-800 text-white rounded-lg transition-colors duration-200 font-bold shadow-md hover:shadow-lg" do %>
+              ✏️ Editar
+            <% end %>
+            
+            <%= link_to confirm_destroy_category_path(category), class: "flex-1 text-center py-3 px-4 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200 font-bold shadow-md hover:shadow-lg" do %>
+              🗑️ Excluir
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bg-white rounded-xl shadow-md p-8 text-center py-16">
+      <div class="text-7xl mb-6">📂</div>
+      <h3 class="text-2xl font-bold text-gray-700 mb-3">Nenhuma categoria cadastrada</h3>
+      <p class="text-gray-500 mb-8 text-lg">Comece criando sua primeira categoria de livros</p>
+      <%= link_to new_category_path, class: "inline-flex items-center px-8 py-4 bg-[#009640] hover:bg-green-700 text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 text-lg" do %>
+        <span class="mr-2 text-2xl">➕</span>
+        Criar Primeira Categoria
+      <% end %>
+    </div>
+  <% end %>
+</div>
