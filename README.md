@@ -12,9 +12,7 @@ A aplicação permite gerenciar empréstimos de livros, cadastro de usuários da
 ## 📦 Gems Utilizadas
 
 - `devise` – para autenticação de bibliotecários
-- `rails-i18n` – tradução das mensagens para o português
 - `cpf_cnpj` – validação de CPF nos cadastros
-- `sidekiq` – processamento assíncrono com Redis
 
 ## 🚀 Como Rodar o Projeto
 
