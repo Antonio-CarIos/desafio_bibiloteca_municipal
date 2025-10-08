@@ -1,25 +1,29 @@
-# README
+# 📚 Biblioteca Municipal de Mossoró
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Sistema web desenvolvido como parte de um **desafio técnico** para concorrer a uma **vaga de estágio**.  
+A aplicação permite gerenciar empréstimos de livros, cadastro de usuários da biblioteca, controle de categorias e muito mais.
 
-Things you may want to cover:
+## 🛠️ Tecnologias Utilizadas
 
-* Ruby version
+- **Ruby on Rails** `8.0.3`
+- **Ruby** `3.3.7`
+- **Tailwind CSS** (utilizado para a estilização de todas as views)
 
-* System dependencies
+## 📦 Gems Utilizadas
 
-* Configuration
+- `devise` – para autenticação de bibliotecários
+- `rails-i18n` – tradução das mensagens para o português
+- `cpf_cnpj` – validação de CPF nos cadastros
+- `sidekiq` – processamento assíncrono com Redis
 
-* Database creation
+## 🚀 Como Rodar o Projeto
 
-* Database initialization
+### 1. Clone o repositório
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
-# desafio_bibiloteca_municipal
+```bash
+git clone https://github.com/seu-usuario/seu-repo.git
+cd seu-repo
+bundle install
+rails db:create db:migrate db:seed
+rails server
+```
